@@ -1,5 +1,6 @@
 """
 Dashboard Interaktif Laporan Program Loyalitas blu (2025)
+Jalankan: streamlit run app.py
 """
 
 import streamlit as st
@@ -52,12 +53,17 @@ html, body, [data-testid="stAppViewContainer"], [data-testid="stApp"] {
   font-family: 'Inter', 'Segoe UI', Roboto, -apple-system, sans-serif !important;
 }
 
-[data-testid="stHeader"] {
-  background-color: rgba(242, 247, 252, 0.92) !important;
-  backdrop-filter: blur(8px);
+[data-testid="stHeader"],
+header[data-testid="stHeader"],
+.stAppHeader {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  visibility: hidden !important;
 }
 
 [data-testid="stToolbar"], [data-testid="stDecoration"], #MainMenu, footer {
+  display: none !important;
   visibility: hidden !important;
   height: 0 !important;
 }
@@ -66,9 +72,13 @@ html, body, [data-testid="stAppViewContainer"], [data-testid="stApp"] {
   display: none !important;
 }
 
-.block-container {
+.block-container,
+[data-testid="stMainBlockContainer"],
+[data-testid="stAppViewBlockContainer"] {
   max-width: 1280px !important;
-  padding-top: 1.25rem !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-top: 1.5rem !important;
   padding-bottom: 2.5rem !important;
   padding-left: 1.5rem !important;
   padding-right: 1.5rem !important;
@@ -153,50 +163,78 @@ html, body, [data-testid="stAppViewContainer"], [data-testid="stApp"] {
   font-weight: 600 !important;
 }
 
-/* Tab navigasi utama & sub-tab */
-.stTabs [data-baseweb="tab-list"] {
-  gap: 0.35rem !important;
+/* Tab navigasi utama & sub-tab (tanpa garis merah bawaan Streamlit) */
+.stTabs [data-baseweb="tab-list"],
+[data-testid="stTabs"] [data-baseweb="tab-list"] {
+  gap: 0.3rem !important;
   background-color: #FFFFFF !important;
-  padding: 0.35rem !important;
+  padding: 0.35rem 0.5rem 0 !important;
   border-radius: 12px !important;
   border: 1px solid #D9E6F2 !important;
   box-shadow: 0 1px 2px rgba(11, 37, 69, 0.04) !important;
   margin-bottom: 1.25rem !important;
   overflow-x: auto !important;
+  overflow-y: hidden !important;
+  flex-wrap: nowrap !important;
+  scrollbar-width: none !important;
 }
 
-.stTabs [data-baseweb="tab"] {
+.stTabs [data-baseweb="tab-list"]::-webkit-scrollbar {
+  display: none !important;
+}
+
+.stTabs [data-baseweb="tab"],
+button[data-baseweb="tab"],
+[data-testid="stTabs"] [role="tab"] {
   height: auto !important;
-  padding: 0.52rem 1rem !important;
-  border-radius: 8px !important;
+  padding: 0.55rem 1rem !important;
+  border-radius: 8px 8px 0 0 !important;
   background-color: transparent !important;
   color: #4A6785 !important;
   font-weight: 600 !important;
   font-size: 0.85rem !important;
   border: none !important;
   white-space: nowrap !important;
+  flex-shrink: 0 !important;
 }
 
-.stTabs [data-baseweb="tab"] p {
+.stTabs [data-baseweb="tab"] p,
+[data-testid="stTabs"] [role="tab"] p {
   color: inherit !important;
   font-size: 0.85rem !important;
   font-weight: 600 !important;
   margin: 0 !important;
 }
 
-.stTabs [data-baseweb="tab"]:hover {
+.stTabs [data-baseweb="tab"]:hover,
+[data-testid="stTabs"] [role="tab"]:hover {
   background-color: #F2F7FC !important;
   color: #0B2545 !important;
 }
 
-.stTabs [aria-selected="true"] {
+.stTabs [aria-selected="true"],
+[data-testid="stTabs"] [role="tab"][aria-selected="true"],
+button[data-baseweb="tab"][aria-selected="true"] {
   background-color: #E6F2FC !important;
   color: #005BCA !important;
+  border-bottom-color: #005BCA !important;
 }
 
+div[data-baseweb="tab-highlight"],
 .stTabs [data-baseweb="tab-highlight"],
-.stTabs [data-baseweb="tab-border"] {
-  display: none !important;
+[data-testid="stTabs"] [data-baseweb="tab-highlight"],
+[data-baseweb="tab-highlight"] {
+  background-color: #005BCA !important;
+  height: 3px !important;
+  border-radius: 999px !important;
+}
+
+div[data-baseweb="tab-border"],
+.stTabs [data-baseweb="tab-border"],
+[data-testid="stTabs"] [data-baseweb="tab-border"],
+[data-baseweb="tab-border"] {
+  background-color: transparent !important;
+  height: 0 !important;
 }
 
 /* Kontainer border Streamlit agar tampil seperti kartu putih bersih */
@@ -208,40 +246,46 @@ html, body, [data-testid="stAppViewContainer"], [data-testid="stApp"] {
   box-shadow: 0 1px 3px rgba(11, 37, 69, 0.04) !important;
 }
 
-/* Brand Header */
+/* Brand Header (sinkron di desktop & mobile) */
 .blu-topbar {
   background-color: #FFFFFF;
   border: 1px solid #D9E6F2;
   border-radius: 14px;
-  padding: 0.9rem 1.35rem;
+  padding: 0.95rem 1.35rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.85rem;
+  gap: 0.6rem 1rem;
+  margin-bottom: 0.75rem;
   box-shadow: 0 1px 3px rgba(11, 37, 69, 0.04);
 }
+.blu-brand-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
 .blu-wordmark {
-  font-size: 1.35rem;
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
   font-weight: 800;
   letter-spacing: -0.03em;
-  line-height: 1.1;
+  line-height: 1.15;
 }
 .blu-wordmark .w-blu { color: #00BFD6; }
 .blu-wordmark .w-loy { color: #005BCA; }
 .blu-top-sub {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   color: #5F7B99;
   margin-top: 0.15rem;
+  line-height: 1.35;
 }
 .blu-period-pill {
   background-color: #E6F8FB;
   color: #005BCA;
   border: 1px solid #C2EBF2;
   border-radius: 999px;
-  padding: 0.32rem 0.85rem;
-  font-size: 0.76rem;
+  padding: 0.34rem 0.88rem;
+  font-size: 0.75rem;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -580,16 +624,18 @@ html, body, [data-testid="stAppViewContainer"], [data-testid="stApp"] {
 
 /* Judul Halaman Tab */
 .blu-page-title {
-  font-size: 1.4rem;
+  font-size: clamp(1.25rem, 2.4vw, 1.55rem);
   font-weight: 800;
   color: #0B2545;
   margin: 0;
   letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 .blu-page-sub {
   font-size: 0.82rem;
   color: #5F7B99;
-  margin: 0.2rem 0 1rem;
+  margin: 0.25rem 0 1rem;
+  line-height: 1.45;
 }
 .blu-section-title {
   font-size: 1rem;
@@ -604,9 +650,18 @@ html, body, [data-testid="stAppViewContainer"], [data-testid="stApp"] {
   .blu-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 680px) {
-  .block-container { padding-left: 0.85rem !important; padding-right: 0.85rem !important; }
+  .block-container,
+  [data-testid="stMainBlockContainer"],
+  [data-testid="stAppViewBlockContainer"] { padding-top: 0.9rem !important; padding-left: 0.85rem !important; padding-right: 0.85rem !important; }
+  .blu-topbar { padding: 0.85rem 1rem; align-items: flex-start; }
+  .blu-period-pill { font-size: 0.71rem; padding: 0.26rem 0.7rem; }
+  .stTabs [data-baseweb="tab"],
+  button[data-baseweb="tab"],
+  [data-testid="stTabs"] [role="tab"] { padding: 0.48rem 0.78rem !important; font-size: 0.8rem !important; }
+  .stTabs [data-baseweb="tab"] p,
+  [data-testid="stTabs"] [role="tab"] p { font-size: 0.8rem !important; }
   .blu-hero { padding: 1.25rem; }
-  .blu-hero-title { font-size: 1.35rem; }
+  .blu-hero-title { font-size: 1.32rem; }
   .blu-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
   .blu-grid-4, .blu-grid-2 { grid-template-columns: 1fr; }
   .blu-scope-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -617,7 +672,10 @@ html, body, [data-testid="stAppViewContainer"], [data-testid="stApp"] {
 </style>
 """
 
-st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
+st.markdown(
+    "\n".join(line.strip() for line in CUSTOM_CSS.splitlines() if line.strip()),
+    unsafe_allow_html=True,
+)
 
 # ---------------------------------------------------------------------------
 # Utilitas Pemformatan & Tema Grafik Plotly
@@ -727,13 +785,16 @@ MARCH_SLICE = [
 ]
 
 # ---------------------------------------------------------------------------
-# Filter Periode Ringkas (1 Baris Dropdown Bulan Awal – Bulan Akhir)
+# Filter Periode Ringkas & Header Web Utama (Responsif Laptop & Mobile)
 # ---------------------------------------------------------------------------
-f_info, f_start, f_end = st.columns([2.4, 1.3, 1.3])
-with f_start:
-    start_m = st.selectbox("Bulan Awal (2025)", MONTH_NAMES, index=0, key="start_month")
-with f_end:
-    end_m = st.selectbox("Bulan Akhir (2025)", MONTH_NAMES, index=11, key="end_month")
+header_slot = st.empty()
+
+with st.container(border=True):
+    f_start, f_end = st.columns(2, gap="small")
+    with f_start:
+        start_m = st.selectbox("Bulan Awal (2025)", MONTH_NAMES, index=0, key="start_month")
+    with f_end:
+        end_m = st.selectbox("Bulan Akhir (2025)", MONTH_NAMES, index=11, key="end_month")
 
 i_start, i_end = MONTH_NAMES.index(start_m), MONTH_NAMES.index(end_m)
 lo, hi = (i_start, i_end) if i_start <= i_end else (i_end, i_start)
@@ -748,11 +809,14 @@ elif lo == hi:
 else:
     period_label = f"{MONTH_NAMES[lo]} – {MONTH_NAMES[hi]} 2025 ({len(selected_month_names)} bulan)"
 
-with f_info:
+with header_slot:
     render_html(f"""
-    <div style="padding-top: 0.15rem;">
-      <div class="blu-wordmark"><span class="w-blu">blu</span><span class="w-loy">Loyalty</span></div>
-      <div class="blu-top-sub">Laporan Kinerja Program Loyalitas · <strong>{period_label}</strong></div>
+    <div class="blu-topbar">
+      <div class="blu-brand-group">
+        <div class="blu-wordmark"><span class="w-blu">blu</span><span class="w-loy">Loyalty</span></div>
+        <div class="blu-top-sub">Laporan Kinerja Program Loyalitas blu by BCA Digital</div>
+      </div>
+      <span class="blu-period-pill">{period_label}</span>
     </div>
     """)
 
