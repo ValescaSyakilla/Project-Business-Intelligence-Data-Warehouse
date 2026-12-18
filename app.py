@@ -9,7 +9,7 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
 st.set_page_config(
-    page_title="bluLoyalty · Laporan Kinerja 2025",
+    page_title="bluLoyalty",
     page_icon="💎",
     layout="wide",
     initial_sidebar_state="collapsed",
@@ -814,7 +814,6 @@ with header_slot:
     <div class="blu-topbar">
       <div class="blu-brand-group">
         <div class="blu-wordmark"><span class="w-blu">blu</span><span class="w-loy">Loyalty</span></div>
-        <div class="blu-top-sub">Laporan Kinerja Program Loyalitas blu by BCA Digital</div>
       </div>
       <span class="blu-period-pill">{period_label}</span>
     </div>
@@ -846,8 +845,8 @@ with tab_home:
 
     render_html(f"""
     <div class="blu-hero">
-      <p class="blu-hero-eyebrow">Ringkasan Eksekutif · {period_label}</p>
-      <h1 class="blu-hero-title">Kinerja Program Loyalitas blu</h1>
+      <p class="blu-hero-eyebrow">Ringkasan · {period_label}</p>
+      <h1 class="blu-hero-title">bluLoyalty</h1>
       <div class="blu-kpi-grid">
         <div>
           <span class="blu-kpi-label">Volume Transaksi</span>
